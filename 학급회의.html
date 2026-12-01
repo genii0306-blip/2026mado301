@@ -5,20 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
 <title>🏫 학급회의</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Jua&display=swap');
 :root{
   --primary:#4F6EF7;--primary-d:#3B55D6;--green:#10B981;--red:#F43F5E;--yellow:#F59E0B;--purple:#8B5CF6;
   --bg:#F0F4FF;--card:#fff;--border:#DDE3F5;--text:#1A1E35;--tl:#7480A0;
   --shadow:0 4px 20px rgba(79,110,247,.07);--shadow-lg:0 12px 40px rgba(79,110,247,.16);
   --glass:rgba(255,255,255,.72);--glass-soft:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.7);
   --radius-pill:999px;--radius-xl:28px;--radius-lg:20px;--radius-md:14px;
+  --font-display:'Jua','Noto Sans KR','Apple SD Gothic Neo',sans-serif; /* 2026-12-01: 마도 아카데미아 테마에 맞춘 동글동글한 제목용 글꼴 */
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Noto Sans KR','Apple SD Gothic Neo',Malgun Gothic,sans-serif;background:linear-gradient(160deg,#EEF2FF 0%,#F4F1FF 42%,#FBFAFF 100%) fixed;color:var(--text);font-size:18px;min-height:100vh;}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',Malgun Gothic,sans-serif;background:linear-gradient(160deg,#EEF2FF 0%,#F4F1FF 42%,#FBFAFF 100%) fixed;color:var(--text);font-size:18px;min-height:100vh;position:relative;}
+/* 2026-12-01: 전체 화면에 은은한 반짝임 텍스처를 깔아 로그인 화면과 같은 '마법 학교' 세계관을 이어줌 */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234F6EF7' fill-opacity='0.05'%3E%3Ccircle cx='18' cy='24' r='1.6'/%3E%3Ccircle cx='96' cy='14' r='1.1'/%3E%3Ccircle cx='60' cy='60' r='1.8'/%3E%3Ccircle cx='108' cy='84' r='1.2'/%3E%3Ccircle cx='30' cy='100' r='1.4'/%3E%3Ccircle cx='78' cy='44' r='1'/%3E%3C/g%3E%3C/svg%3E");}
+header,main,.toast-wrap,.overlay,#welcomeScreen{position:relative;z-index:1;}
 button{font-family:inherit;cursor:pointer;border:none;outline:none;}
 input,select,textarea{font-family:inherit;outline:none;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-size:1rem;width:100%;background:#fff;transition:border-color .15s,box-shadow .15s;color:var(--text);}
 input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,110,247,.12);}
 textarea{resize:vertical;min-height:80px;}
+select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border-radius:var(--radius-pill);padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237480A0' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
+/* 제목·숫자류는 둥근 디스플레이 글꼴로 — 지금까지 모든 텍스트가 같은 굵기의 본문 글꼴이라 밋밋했던 부분을 보완 */
+.card-title,.modal-title,.welcome-title,.char-name,.score-big,.ps-score-big,.timer-display,nav button,.hof-winner,.step-item,.w-btn-teacher,.chip,.score-chip{font-family:var(--font-display);letter-spacing:0;}
+
 
 /* ── Welcome ── */
 #welcomeScreen{position:fixed;inset:0;background:linear-gradient(145deg,#1A1E6E 0%,#3B55D6 45%,#8B5CF6 100%);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;}
@@ -248,8 +256,13 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .modal-actions{display:flex;gap:8px;margin-top:16px;justify-content:flex-end;}
 
 /* ── Misc ── */
-.empty-state{text-align:center;padding:36px 20px;color:var(--tl);}
-.ei{font-size:2.2rem;margin-bottom:10px;}
+.empty-state{text-align:center;padding:30px 20px;color:var(--tl);border:1.6px dashed var(--border);border-radius:var(--radius-lg);background:rgba(244,246,255,.4);}
+.ei{font-size:2.2rem;margin-bottom:10px;filter:grayscale(.15);}
+/* 내 카드(캐릭터 카드) 둘레에 은은한 마법진 느낌의 후광 + 반짝임을 더해 '그냥 네모 캔버스'처럼 보이지 않게 함 */
+.card-frame{position:relative;border-radius:22px;padding:14px 4px 6px;background:radial-gradient(ellipse 80% 70% at 50% 32%,rgba(139,146,255,.22),rgba(139,146,255,0) 72%);}
+.card-frame::before,.card-frame::after{content:'✦';position:absolute;font-size:1.05rem;color:#A5B4FC;opacity:.85;pointer-events:none;}
+.card-frame::before{top:2px;left:14px;}
+.card-frame::after{bottom:2px;right:14px;color:#C4B5FD;}
 .filter-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
 #myScoreRow{display:none;background:linear-gradient(135deg,#EEF2FF,#F0EEFF);border-radius:20px;padding:14px 16px;margin-bottom:14px;border:1.5px solid #C4B5FD;box-shadow:0 2px 8px rgba(139,92,246,.08);}
 
@@ -3166,9 +3179,9 @@ function renderDashboard(){
       const score=(weeklyScores[n]||{})[week];
       const pct=score!==undefined?Math.round(score/10*100):0;
       return`<div style="margin-bottom:8px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:.88rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:.88rem;">
           <span style="font-weight:700;">${n}</span>
-          <span style="color:${score!==undefined?'var(--primary)':'var(--tl)'};">${score!==undefined?score+'점':'미제출'}</span>
+          <span style="font-size:.74rem;font-weight:800;border-radius:var(--radius-pill);padding:2px 9px;${score!==undefined?'background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;':'background:#F4F6FF;color:var(--tl);border:1px solid var(--border);'}">${score!==undefined?'✅ '+score+'점':'⏳ 미제출'}</span>
         </div>
         <div class="dash-bar"><div class="dash-fill" style="width:${pct}%"></div></div>
       </div>`;
@@ -4393,7 +4406,7 @@ function renderStudentMyPage(){
     +'<div style="font-size:1.4rem;font-weight:900;color:var(--yellow);">'+(xp.log||[]).filter(function(l){return l.delta>0;}).length+'</div>'
     +'<div style="font-size:.72rem;color:var(--tl);">🎯 활동</div></div></div></div>'
     +'<div class="card"><div class="card-title">🎨 내 카드</div>'
-    +'<div id="cardPreviewWrap" style="padding:10px;"></div>'
+    +'<div id="cardPreviewWrap" class="card-frame"></div>'
     +'<div style="padding:0 10px 10px;">'+(function(){
       const left=getSpeciesChangesLeft(me);
       if(left<=0){
@@ -4446,7 +4459,7 @@ function renderShop(){
     var preview='';
     if(item.type==='color')preview='<div style="width:44px;height:44px;border-radius:50%;margin:0 auto 6px;background:'+item.bg+';"></div>';
     else preview='<div style="font-size:2.2rem;margin-bottom:6px;">'+item.v+'</div>';
-    var btnLabel=owned?(isEq?'✅ 장착 중':'장착하기'):(canBuy?item.cost+'⭐ 구매':'⭐ 부���');
+    var btnLabel=owned?(isEq?'✅ 장착 중':'장착하기'):(canBuy?item.cost+'⭐ 구매':'⭐ 부족');
     var btnClass=owned?(isEq?'equip':'equip'):(canBuy?'can-buy':'no-money');
     var onClick=owned?'equipShopItem(\''+item.id+'\',\''+item.type+'\')':(canBuy?'buyShopItem(\''+item.id+'\')':'');
     return '<div class="shop-item'+(owned?' owned':'')+(isEq?' equipped':'')+'">'+preview
@@ -5075,7 +5088,7 @@ function renderMultiLineSVG(series,months,opts){
   const hasData=series.some(function(s){return s.points.some(function(v){return v>0;});});
   if(!hasData)return'<div style="text-align:center;padding:18px;color:var(--tl);font-size:.82rem;">아직 승인된 기록이 없어요</div>';
   const gridLines=[0,.5,1].map(function(r){
-    return'<line x1="'+PL+'" y1="'+(PT+r*IH)+'" x2="'+(W-PR)+'" y2="'+(PT+r*IH)+'" stroke="#E5E7EB" stroke-width="1"/>';
+    return'<line x1="'+PL+'" y1="'+(PT+r*IH)+'" x2="'+(W-PR)+'" y2="'+(PT+r*IH)+'" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>';
   }).join('');
   const yLabels=[0,.5,1].map(function(r){
     return'<text x="'+(PL-4)+'" y="'+(PT+(1-r)*IH+3)+'" text-anchor="end" font-size="8" fill="#9CA3AF">'+Math.round(maxV*r)+'</text>';
@@ -5083,19 +5096,25 @@ function renderMultiLineSVG(series,months,opts){
   const xLabels=months.map(function(m,i){
     return'<text x="'+px(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="8" fill="#9CA3AF">'+m.slice(5)+'월</text>';
   }).join('');
-  const lines=series.map(function(s){
+  const defs='<defs>'+series.map(function(s,si){
+    return'<linearGradient id="hwg'+si+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+s.color+'" stop-opacity=".28"/><stop offset="100%" stop-color="'+s.color+'" stop-opacity="0"/></linearGradient>';
+  }).join('')+'</defs>';
+  const lines=series.map(function(s,si){
     const pathD=s.points.map(function(v,i){return(i===0?'M':'L')+px(i)+','+py(v);}).join(' ');
+    const hasAny=s.points.some(function(v){return v>0;});
+    const areaD=hasAny?(pathD+' L'+px(months.length-1)+','+(PT+IH)+' L'+px(0)+','+(PT+IH)+' Z'):'';
     const dots=s.points.map(function(v,i){
-      return v>0?('<circle cx="'+px(i)+'" cy="'+py(v)+'" r="2.6" fill="'+s.color+'"/>'):'';
+      return v>0?('<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3.4" fill="'+s.color+'" stroke="#fff" stroke-width="1.4"/>'):'';
     }).join('');
-    return'<path d="'+pathD+'" fill="none" stroke="'+s.color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+dots;
+    return(areaD?'<path d="'+areaD+'" fill="url(#hwg'+si+')"/>':'')
+      +'<path d="'+pathD+'" fill="none" stroke="'+s.color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+dots;
   }).join('');
   const legend=series.map(function(s){
-    return'<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:.72rem;color:var(--tl);"><span style="width:9px;height:9px;border-radius:50%;background:'+s.color+';display:inline-block;"></span>'+s.label+'</span>';
+    return'<span style="display:inline-flex;align-items:center;gap:5px;margin:0 8px 6px 0;font-size:.74rem;font-weight:700;color:var(--text);background:rgba(244,246,255,.9);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px 3px 6px;"><span style="width:8px;height:8px;border-radius:50%;background:'+s.color+';display:inline-block;flex-shrink:0;"></span>'+s.label+'</span>';
   }).join('');
-  return'<div style="display:flex;flex-wrap:wrap;margin-bottom:4px;">'+legend+'</div>'
+  return'<div style="display:flex;flex-wrap:wrap;margin-bottom:6px;">'+legend+'</div>'
     +'<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">'
-    +gridLines+yLabels+xLabels+lines+'</svg>';
+    +defs+gridLines+yLabels+xLabels+lines+'</svg>';
 }
 function renderHwReportCatTabs(){
   const el=document.getElementById('hwReportCatTabs');if(!el)return;

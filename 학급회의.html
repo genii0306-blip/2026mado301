@@ -36,11 +36,11 @@ select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border-radiu
 .welcome-title{font-size:1.8rem;font-weight:900;color:var(--primary-d);margin-bottom:3px;text-align:center;letter-spacing:-.02em;}
 .welcome-sub{font-size:.95rem;color:var(--tl);margin-bottom:18px;text-align:center;}
 .welcome-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
-.w-btn{padding:14px 4px;border-radius:var(--radius-md);background:#F4F6FF;border:2px solid transparent;font-size:.95rem;font-weight:700;color:var(--tl);transition:all .18s;box-shadow:0 1px 4px rgba(79,110,247,.08);}
+.w-btn{padding:14px 4px;border-radius:var(--radius-md);background:#F4F6FF;border:2px solid transparent;font-size:1.05rem;font-weight:700;color:var(--tl);transition:all .18s;box-shadow:0 1px 4px rgba(79,110,247,.08);}
 .w-btn:hover{background:#EBF0FF;color:var(--primary);}
 .w-btn.w-sel{background:linear-gradient(135deg,#EBF0FF,#F0EEFF);border-color:var(--primary);color:var(--primary-d);box-shadow:0 0 0 3px rgba(79,110,247,.1);}
 .teacher-entry{margin-top:12px;text-align:center;border-top:1px solid var(--border);padding-top:12px;}
-.w-btn-teacher{background:none;color:var(--tl);font-size:.82rem;padding:6px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--border);transition:all .15s;}
+.w-btn-teacher{background:none;color:var(--tl);font-size:.95rem;padding:6px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--border);transition:all .15s;}
 .w-btn-teacher:hover{background:#F4F6FF;color:var(--primary);}
 /* PIN 키패드 */
 .pin-screen{display:none;flex-direction:column;align-items:center;gap:14px;padding:8px 0;}
@@ -49,22 +49,26 @@ select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border-radiu
 .pin-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #C7D2FE;background:transparent;transition:background .15s;}
 .pin-dot.filled{background:#4F46E5;border-color:#4F46E5;}
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:240px;}
-.pin-key{padding:15px 0;border-radius:16px;background:#EEF2FF;border:1.5px solid #C7D2FE;color:#1E1B4B;font-size:1.25rem;font-weight:800;cursor:pointer;transition:all .12s;}
+.pin-key{padding:15px 0;border-radius:16px;background:#EEF2FF;border:1.5px solid #C7D2FE;color:#1E1B4B;font-size:1.35rem;font-weight:800;cursor:pointer;transition:all .12s;}
 .pin-key:hover{background:#E0E7FF;border-color:#A5B4FC;}
 .pin-key:active{transform:scale(.94);background:#C7D2FE;}
-.pin-key.del{font-size:.88rem;color:#4338CA;background:#F5F3FF;}
+.pin-key.del{font-size:.98rem;color:#4338CA;background:#F5F3FF;}
 
 /* ── Header ── */
 header{background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 24px rgba(79,110,247,.06);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.5);}
-.header-top{display:flex;align-items:center;gap:8px;padding:9px 14px;}
-.chip{background:rgba(238,242,255,.85);color:var(--primary);border-radius:var(--radius-pill);padding:6px 14px;font-size:.85rem;font-weight:800;cursor:pointer;transition:all .15s;border:1.5px solid transparent;}
+.header-top{display:flex;align-items:center;gap:8px;padding:9px 14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.header-top::-webkit-scrollbar{display:none;}
+/* 2026-12-10: 버튼 폰트를 키우면서 좁은 화면에서 header-top 칩들이 세로로 한 글자씩 쪼개져 보이던 문제 수정 —
+   칩이 줄어들지 않고(nowrap) 공간이 모자라면 가로 스크롤되게 함 */
+.header-top>*{flex-shrink:0;white-space:nowrap;}
+.chip{background:rgba(238,242,255,.85);color:var(--primary);border-radius:var(--radius-pill);padding:6px 14px;font-size:.98rem;font-weight:800;cursor:pointer;transition:all .15s;border:1.5px solid transparent;}
 .chip:hover{border-color:var(--primary);}
 .chip.set{background:#ECFDF5;color:#065F46;border-color:#A7F3D0;}
 .score-chip{background:linear-gradient(135deg,#F59E0B,#EF4444);color:#fff;border-radius:var(--radius-pill);padding:6px 14px;font-size:.85rem;font-weight:900;box-shadow:0 2px 8px rgba(245,158,11,.3);}
 .teacher-badge{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;border-radius:var(--radius-pill);padding:2px 9px;font-size:.76rem;font-weight:800;margin-left:4px;border:1px solid #FCD34D;}
 nav{display:flex;overflow-x:auto;gap:2px;padding:6px 10px 7px;scrollbar-width:none;}
 nav::-webkit-scrollbar{display:none;}
-nav button{flex-shrink:0;padding:8px 18px;border-radius:var(--radius-pill);font-size:.88rem;font-weight:700;background:none;color:var(--tl);transition:all .2s;white-space:nowrap;letter-spacing:.01em;}
+nav button{flex-shrink:0;padding:9px 18px;border-radius:var(--radius-pill);font-size:1.02rem;font-weight:700;background:none;color:var(--tl);transition:all .2s;white-space:nowrap;letter-spacing:.01em;}
 nav button:hover{background:#EEF2FF;color:var(--primary);}
 nav button.active{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;box-shadow:0 3px 10px rgba(79,110,247,.35);}
 .admin-tab-btn{color:#D97706!important;}
@@ -81,12 +85,12 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 
 /* ── Step bar ── */
 .step-bar{display:flex;gap:6px;margin-bottom:16px;}
-.step-item{flex:1;padding:11px 4px;border-radius:16px;text-align:center;font-size:.82rem;font-weight:800;background:rgba(255,255,255,.75);color:var(--tl);border:2px solid var(--border);cursor:pointer;transition:all .22s;box-shadow:0 1px 4px rgba(79,110,247,.07);line-height:1.3;}
+.step-item{flex:1;padding:11px 4px;border-radius:16px;text-align:center;font-size:.92rem;font-weight:800;background:rgba(255,255,255,.75);color:var(--tl);border:2px solid var(--border);cursor:pointer;transition:all .22s;box-shadow:0 1px 4px rgba(79,110,247,.07);line-height:1.3;}
 .step-item.active{background:linear-gradient(135deg,#EEF2FF,#E0EAFF);border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 3px rgba(79,110,247,.12);}
 .step-item.done{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-color:#34D399;color:#065F46;}
 
 /* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:13px 26px;border-radius:var(--radius-pill);font-size:1rem;font-weight:800;cursor:pointer;transition:all .18s;border:none;letter-spacing:.01em;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:13px 26px;border-radius:var(--radius-pill);font-size:1.12rem;font-weight:800;cursor:pointer;transition:all .18s;border:none;letter-spacing:.01em;}
 .btn:active{transform:scale(.95);filter:brightness(.94);transition:all .05s;}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important;filter:none!important;}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;box-shadow:0 4px 14px rgba(79,110,247,.35);}
@@ -98,17 +102,17 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .btn-green{background:linear-gradient(135deg,#10B981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.3);}
 .btn-green:hover{transform:translateY(-1px);}
 .btn-green:active{transform:translateY(0) scale(.95);}
-.btn-sm{padding:9px 18px;font-size:.9rem;border-radius:var(--radius-pill);}
+.btn-sm{padding:9px 18px;font-size:1.02rem;border-radius:var(--radius-pill);}
 .btn-full{width:100%;}
 .lbl{font-size:.88rem;font-weight:700;color:var(--tl);margin-bottom:5px;}
 
 /* ── Student grid ── */
 .s-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px;}
-.s-btn{padding:13px 4px;border-radius:16px;background:rgba(244,246,255,.85);border:2px solid transparent;font-size:.95rem;font-weight:700;color:var(--tl);transition:all .18s;position:relative;box-shadow:0 1px 4px rgba(79,110,247,.07);}
+.s-btn{padding:13px 4px;border-radius:16px;background:rgba(244,246,255,.85);border:2px solid transparent;font-size:1.05rem;font-weight:700;color:var(--tl);transition:all .18s;position:relative;box-shadow:0 1px 4px rgba(79,110,247,.07);}
 .s-btn:hover{background:#EBF0FF;color:var(--primary);}
 .s-btn:active{background:#DCE5FF;color:var(--primary-d);transform:scale(.96);transition:all .05s;}
 .s-btn.sel{background:linear-gradient(135deg,#EBF0FF,#E4EEFF);border-color:var(--primary);color:var(--primary-d);box-shadow:0 0 0 3px rgba(79,110,247,.12);}
-.s-btn sub{font-size:.6rem;position:absolute;bottom:2px;right:4px;}
+.s-btn sub{font-size:.68rem;position:absolute;bottom:2px;right:4px;}
 @keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}60%{box-shadow:0 0 0 12px rgba(16,185,129,0)}}
 .s-btn.raising{background:linear-gradient(135deg,#D1FAE5,#A7F3D0)!important;border-color:#10B981!important;color:#065F46!important;animation:pulse-green 1.2s ease-in-out infinite;box-shadow:none!important;}
 .s-btn.speaking{background:linear-gradient(135deg,#059669,#047857)!important;border-color:#047857!important;color:#fff!important;animation:none;box-shadow:0 3px 10px rgba(5,150,105,.4)!important;}
@@ -141,11 +145,11 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .post-card{background:rgba(255,255,255,.85);border:1.5px solid var(--glass-border);border-radius:20px;padding:16px;margin-bottom:10px;transition:box-shadow .15s;}
 .post-card:hover{box-shadow:var(--shadow);}
 .post-meta{font-size:.82rem;color:var(--tl);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
-.like-btn{background:#FFF1F4;color:#F43F5E;border:1.5px solid #FECDD3;border-radius:var(--radius-pill);padding:7px 16px;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.like-btn{background:#FFF1F4;color:#F43F5E;border:1.5px solid #FECDD3;border-radius:var(--radius-pill);padding:7px 16px;font-size:.98rem;font-weight:700;cursor:pointer;transition:all .15s;}
 .like-btn:hover{background:#FFE4E8;}
 .like-btn:active{background:#FFD6DC;transform:scale(.95);transition:all .05s;}
 .like-btn.liked{background:linear-gradient(135deg,#F43F5E,#E11D48);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(244,63,94,.3);}
-.filter-btn{padding:7px 16px;border-radius:var(--radius-pill);font-size:.84rem;font-weight:700;background:#F4F6FF;color:var(--tl);border:1.5px solid transparent;cursor:pointer;transition:all .15s;}
+.filter-btn{padding:7px 16px;border-radius:var(--radius-pill);font-size:.95rem;font-weight:700;background:#F4F6FF;color:var(--tl);border:1.5px solid transparent;cursor:pointer;transition:all .15s;}
 .filter-btn:hover{border-color:var(--primary);color:var(--primary);}
 .filter-btn.active{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(79,110,247,.3);}
 
@@ -164,7 +168,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 
 /* ── Admin ── */
 .admin-section{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border);}
-.admin-danger-btn{padding:9px 16px;border-radius:14px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1.5px solid #FCD34D;color:#92400E;font-weight:700;font-size:.84rem;cursor:pointer;transition:all .15s;}
+.admin-danger-btn{padding:9px 16px;border-radius:14px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1.5px solid #FCD34D;color:#92400E;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .15s;}
 .admin-danger-btn:hover{box-shadow:0 3px 10px rgba(245,158,11,.25);}
 .admin-danger-btn:active{transform:scale(.95);filter:brightness(.94);transition:all .05s;}
 .pw-input{border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.95rem;width:100%;transition:border-color .15s,box-shadow .15s;}
@@ -230,7 +234,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .day-entry{font-size:.88rem;padding:6px 10px;background:#F4F6FF;border-radius:12px;margin-bottom:3px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);}
 .day-delta-pos{color:#059669;font-weight:800;min-width:40px;flex-shrink:0;}
 .day-delta-neg{color:#F43F5E;font-weight:800;min-width:40px;flex-shrink:0;}
-.month-toggle-btn{width:100%;text-align:left;background:linear-gradient(135deg,#FAFBFF,#F4F6FF);border:1.5px solid var(--border);border-radius:16px;padding:11px 16px;font-weight:800;font-size:.94rem;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;transition:all .15s;box-shadow:0 1px 4px rgba(79,110,247,.06);}
+.month-toggle-btn{width:100%;text-align:left;background:linear-gradient(135deg,#FAFBFF,#F4F6FF);border:1.5px solid var(--border);border-radius:16px;padding:11px 16px;font-weight:800;font-size:1.05rem;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;transition:all .15s;box-shadow:0 1px 4px rgba(79,110,247,.06);}
 .month-toggle-btn:hover{border-color:var(--primary);}
 .month-toggle-btn.open{background:linear-gradient(135deg,#EEF2FF,#E4EEFF);border-color:var(--primary);color:var(--primary-d);box-shadow:0 0 0 3px rgba(79,110,247,.08);}
 
@@ -318,11 +322,13 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 
 /* ── Bell notification ── */
 .bell-wrap{position:relative;cursor:pointer;font-size:1.3rem;display:none;align-items:center;}
+/* 2026-12-10: 교사(관리자) 알림 종은 학생 개인 알림 종과 똑같이 생겨서 헷갈리지 않도록, 관리자 전용 톤(금색)을 입힘 */
+.bell-wrap.admin-bell{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1.5px solid #FCD34D;border-radius:var(--radius-pill);padding:3px 11px 3px 9px;}
 .bell-badge{position:absolute;top:-4px;right:-6px;background:var(--red);color:#fff;border-radius:99px;font-size:.62rem;font-weight:900;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none;border:1.5px solid #fff;}
 
 /* ── Personal score tab ── */
 .ps-student-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
-.ps-student-btn{padding:12px 6px;border-radius:16px;background:rgba(244,246,255,.85);border:2px solid transparent;font-size:.95rem;font-weight:700;color:var(--tl);transition:all .18s;}
+.ps-student-btn{padding:12px 6px;border-radius:16px;background:rgba(244,246,255,.85);border:2px solid transparent;font-size:1.05rem;font-weight:700;color:var(--tl);transition:all .18s;}
 .ps-student-btn:hover{background:#EBF0FF;color:var(--primary);}
 .ps-student-btn.sel{background:var(--primary);color:#fff;border-color:var(--primary-d);}
 .ps-score-big{font-size:3.4rem;font-weight:900;color:var(--primary);line-height:1;text-align:center;}
@@ -330,7 +336,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .ps-log-row:last-child{border-bottom:none;}
 
 /* ── Score use buttons ── */
-.score-use-btn{padding:12px 14px;border-radius:18px;border:2.5px solid;font-size:.95rem;font-weight:700;transition:all .18s;text-align:center;cursor:pointer;background:rgba(255,255,255,.85);}
+.score-use-btn{padding:12px 14px;border-radius:18px;border:2.5px solid;font-size:1.05rem;font-weight:700;transition:all .18s;text-align:center;cursor:pointer;background:rgba(255,255,255,.85);}
 .score-use-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(79,110,247,.16);}
 .score-use-btn:active{transform:translateY(0) scale(.96);background:rgba(79,110,247,.1);transition:all .05s;}
 .score-use-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -352,7 +358,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 
 /* ── 캐릭터 상점 ── */
 .shop-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
-.shop-tab-btn{padding:5px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--border);background:rgba(255,255,255,.85);font-size:.82rem;font-weight:700;cursor:pointer;color:var(--tl);transition:all .15s;}
+.shop-tab-btn{padding:5px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--border);background:rgba(255,255,255,.85);font-size:.92rem;font-weight:700;cursor:pointer;color:var(--tl);transition:all .15s;}
 .shop-tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
 .shop-item{background:rgba(255,255,255,.85);border:1.5px solid var(--glass-border);border-radius:18px;padding:12px 10px;text-align:center;position:relative;transition:box-shadow .15s;}
@@ -364,7 +370,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .shop-item-badge{position:absolute;top:6px;right:6px;font-size:.65rem;font-weight:800;padding:2px 6px;border-radius:20px;line-height:1.4;}
 .badge-owned{background:#D1FAE5;color:#065F46;}
 .badge-equipped{background:#EEF2FF;color:#3730A3;}
-.shop-buy-btn{margin-top:8px;width:100%;padding:5px 0;border-radius:var(--radius-pill);border:none;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .15s;}
+.shop-buy-btn{margin-top:8px;width:100%;padding:5px 0;border-radius:var(--radius-pill);border:none;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .15s;}
 .shop-buy-btn.can-buy{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;}
 .shop-buy-btn.no-money{background:#F3F4F6;color:#9CA3AF;cursor:default;}
 .shop-buy-btn.equip{background:linear-gradient(135deg,#059669,#10B981);color:#fff;}
@@ -465,7 +471,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
     <span class="chip" onclick="openClassModal()" id="classBadge">班 설정</span>
     <span class="chip set" onclick="openStudentPicker()" id="headerStudent">👤 내 이름</span>
     <span class="score-chip" id="scoreChip">🏆 0점</span>
-    <span class="bell-wrap" id="bellWrap" onclick="openBellModal()">🔔<span class="bell-badge" id="bellBadge" style="display:none;"></span></span>
+    <span class="bell-wrap admin-bell" id="bellWrap" onclick="openBellModal()" title="선생님 승인함">🔔<span class="bell-badge" id="bellBadge" style="display:none;"></span></span>
     <span class="bell-wrap" id="studentAlertWrap" onclick="go('personal')" title="내 알림 보기" style="display:none;">🔔<span class="bell-badge" id="studentAlertBadge" style="display:none;"></span></span>
     <span style="margin-left:auto;display:flex;align-items:center;gap:6px;">
       <span id="connStatus" style="font-size:.75rem;color:var(--tl);display:flex;align-items:center;gap:3px;"><span class="conn-dot" id="connDot"></span><span id="connTxt">연결 중</span></span>
@@ -1029,7 +1035,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 <!-- Bell / Approval Modal -->
 <div class="overlay" id="bellModal">
   <div class="modal" style="max-width:420px;">
-    <div class="modal-title">🔔 개인 점수 사용 신청</div>
+    <div class="modal-title">🔔 선생님 승인함</div>
     <div id="bellModalList"></div>
     <div class="modal-actions">
       <button class="btn btn-outline btn-sm" onclick="closeM('bellModal')">닫기</button>
@@ -3692,13 +3698,15 @@ function bellDoneRow(r){
     <div class="req-type">🎁 ${r.type} (-${r.cost}점) · ${r.date||''}</div>
   </div>`;
 }
-function renderBellModal(){
-  const el=document.getElementById('bellModalList');if(!el)return;
-  const reqs=Object.values(personalScoreReq).sort((a,b)=>b.ts-a.ts);
-  const pending=reqs.filter(r=>r.status==='pending');
-  const done=reqs.filter(r=>r.status!=='pending').slice(0,10);
-  if(!pending.length&&!done.length){el.innerHTML='<div class="empty-state"><div class="ei">🔔</div><div>신청 없음</div></div>';return;}
-  let html='';
+// 2026-12-10: "하루 되돌아보기" 신청과 "개인점수 사용" 신청을 한 목록에 섞어 보여주던 것을
+// 각각 별도 섹션으로 나눠서, 선생님이 한눈에 구분해서 처리할 수 있도록 함.
+function bellSectionHtml(title,icon,list,isFirst){
+  const pending=list.filter(r=>r.status==='pending');
+  const done=list.filter(r=>r.status!=='pending').slice(0,10);
+  if(!pending.length&&!done.length)return '';
+  let html='<div style="font-weight:900;font-size:1rem;color:var(--text);margin:'+(isFirst?'0':'16px')+' 0 8px;'+(isFirst?'':'padding-top:12px;border-top:1.5px dashed var(--border);')+'">'+icon+' '+title
+    +(pending.length?' <span style="background:var(--red);color:#fff;border-radius:99px;font-size:.72rem;font-weight:800;padding:2px 8px;margin-left:2px;">'+pending.length+'</span>':'')
+    +'</div>';
   if(pending.length){
     html+='<div style="font-weight:800;font-size:.88rem;color:var(--red);margin-bottom:8px;">⏳ 대기 중</div>';
     html+=pending.map(bellPendingRow).join('');
@@ -3707,6 +3715,18 @@ function renderBellModal(){
     html+='<div style="font-weight:800;font-size:.88rem;color:var(--tl);margin:12px 0 8px;">✅ 처리 완료</div>';
     html+=done.map(bellDoneRow).join('');
   }
+  return html;
+}
+function renderBellModal(){
+  const el=document.getElementById('bellModalList');if(!el)return;
+  const reqs=Object.values(personalScoreReq).sort((a,b)=>b.ts-a.ts);
+  const isReflect=function(r){return r.kind==='reflect'||r.items;};
+  const reflectList=reqs.filter(isReflect);
+  const scoreList=reqs.filter(function(r){return !isReflect(r);});
+  const reflectHtml=bellSectionHtml('하루 되돌아보기 신청','🌙',reflectList,true);
+  const scoreHtml=bellSectionHtml('개인점수 사용 신청','🎁',scoreList,!reflectHtml);
+  const html=reflectHtml+scoreHtml;
+  if(!html){el.innerHTML='<div class="empty-state"><div class="ei">🔔</div><div>신청 없음</div></div>';return;}
   el.innerHTML=html;
 }
 // ══ Item Request (아이템 사용 신청) ══

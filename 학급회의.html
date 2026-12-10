@@ -7,8 +7,11 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Jua&display=swap');
 :root{
-  --primary:#4F6EF7;--primary-d:#3B55D6;--green:#10B981;--red:#F43F5E;--yellow:#F59E0B;--purple:#8B5CF6;
-  --bg:#F0F4FF;--card:#fff;--border:#DDE3F5;--text:#1A1E35;--tl:#7480A0;
+  --primary:#4F6EF7;--primary-d:#3B55D6;--green:#00854D;--red:#D62140;--yellow:#F59E0B;--purple:#8B5CF6;
+  --bg:#F0F4FF;--card:#fff;--border:#DDE3F5;--text:#1A1E35;--tl:#626E8E;
+  /* 2026-12-10: 접근성 보정 — 기존 --green/--red/--tl은 흰 배경·연한 카드 위에서 명암비 4.5:1 미만(최저 2.1~3.9)이라
+     읽기 어려울 수 있어서, 같은 색 느낌을 유지하면서 WCAG AA(4.5:1) 이상으로 살짝 진하게 조정함.
+     직업/종족 고유색 등 장식용 하드코딩 색상은 그대로 둠 — 이 전역 토큰과는 별개. */
   --shadow:0 4px 20px rgba(79,110,247,.07);--shadow-lg:0 12px 40px rgba(79,110,247,.16);
   --glass:rgba(255,255,255,.72);--glass-soft:rgba(255,255,255,.55);--glass-border:rgba(255,255,255,.7);
   --radius-pill:999px;--radius-xl:28px;--radius-lg:20px;--radius-md:14px;
@@ -52,6 +55,9 @@ select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border-radiu
 .pin-key{padding:15px 0;border-radius:16px;background:#EEF2FF;border:1.5px solid #C7D2FE;color:#1E1B4B;font-size:1.35rem;font-weight:800;cursor:pointer;transition:all .12s;}
 .pin-key:hover{background:#E0E7FF;border-color:#A5B4FC;}
 .pin-key:active{transform:scale(.94);background:#C7D2FE;}
+/* 2026-12-10: "누르면 0.3초 안에 반응" — 눌렀을 때 즉시 반응이 없던 버튼류(네비게이션 탭, 칩, 필터, 환영화면
+   이름 버튼 등)에도 눌림 효과(살짝 작아지고 밝기 변화)를 0.05초로 빠르게 붙여줌. */
+nav button:active,.chip:active,.filter-btn:active,.month-toggle-btn:active,.shop-tab-btn:active,.w-btn:active,.w-btn-teacher:active,.ps-student-btn:active{transform:scale(.95);filter:brightness(.95);transition:all .05s;}
 .pin-key.del{font-size:.98rem;color:#4338CA;background:#F5F3FF;}
 
 /* ── Header ── */
@@ -61,14 +67,14 @@ header{background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(160%
 /* 2026-12-10: 버튼 폰트를 키우면서 좁은 화면에서 header-top 칩들이 세로로 한 글자씩 쪼개져 보이던 문제 수정 —
    칩이 줄어들지 않고(nowrap) 공간이 모자라면 가로 스크롤되게 함 */
 .header-top>*{flex-shrink:0;white-space:nowrap;}
-.chip{background:rgba(238,242,255,.85);color:var(--primary);border-radius:var(--radius-pill);padding:6px 14px;font-size:.98rem;font-weight:800;cursor:pointer;transition:all .15s;border:1.5px solid transparent;}
+.chip{background:rgba(238,242,255,.85);color:var(--primary-d);border-radius:var(--radius-pill);padding:6px 14px;font-size:.98rem;font-weight:800;cursor:pointer;transition:all .15s;border:1.5px solid transparent;}
 .chip:hover{border-color:var(--primary);}
 .chip.set{background:#ECFDF5;color:#065F46;border-color:#A7F3D0;}
-.score-chip{background:linear-gradient(135deg,#F59E0B,#EF4444);color:#fff;border-radius:var(--radius-pill);padding:6px 14px;font-size:.85rem;font-weight:900;box-shadow:0 2px 8px rgba(245,158,11,.3);}
+.score-chip{background:linear-gradient(135deg,#B35C00,#DB3030);color:#fff;border-radius:var(--radius-pill);padding:6px 14px;font-size:.98rem;font-weight:900;box-shadow:0 2px 8px rgba(245,158,11,.3);}
 .teacher-badge{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;border-radius:var(--radius-pill);padding:2px 9px;font-size:.76rem;font-weight:800;margin-left:4px;border:1px solid #FCD34D;}
 nav{display:flex;overflow-x:auto;gap:2px;padding:6px 10px 7px;scrollbar-width:none;}
 nav::-webkit-scrollbar{display:none;}
-nav button{flex-shrink:0;padding:9px 18px;border-radius:var(--radius-pill);font-size:1.02rem;font-weight:700;background:none;color:var(--tl);transition:all .2s;white-space:nowrap;letter-spacing:.01em;}
+nav button{flex-shrink:0;padding:10px 16px;border-radius:var(--radius-pill);font-size:1.4rem;font-weight:700;background:none;color:var(--tl);transition:all .2s;white-space:nowrap;letter-spacing:.01em;min-height:44px;}
 nav button:hover{background:#EEF2FF;color:var(--primary);}
 nav button.active{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;box-shadow:0 3px 10px rgba(79,110,247,.35);}
 .admin-tab-btn{color:#D97706!important;}
@@ -90,19 +96,22 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .step-item.done{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-color:#34D399;color:#065F46;}
 
 /* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:13px 26px;border-radius:var(--radius-pill);font-size:1.12rem;font-weight:800;cursor:pointer;transition:all .18s;border:none;letter-spacing:.01em;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:14px 24px;border-radius:var(--radius-pill);font-size:1.5rem;font-weight:800;cursor:pointer;transition:all .18s;border:none;letter-spacing:.01em;min-height:44px;}
 .btn:active{transform:scale(.95);filter:brightness(.94);transition:all .05s;}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important;filter:none!important;}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;box-shadow:0 4px 14px rgba(79,110,247,.35);}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,110,247,.45);}
 .btn-primary:active{transform:translateY(0) scale(.95);box-shadow:0 2px 8px rgba(79,110,247,.35);}
 .btn-outline{background:rgba(255,255,255,.65);backdrop-filter:blur(6px);color:var(--text);border:1.5px solid var(--glass-border);box-shadow:0 1px 4px rgba(79,110,247,.07);}
+/* 2026-12-10: "지금 눌러야 할 버튼만 크고 진하게" — 모달의 취소/거절(outline)은 확인/승인(primary·green)보다
+   한 단계 차분하게 둬서, 같은 줄에 있어도 어떤 버튼이 "지금 할 일"인지 한눈에 구분되게 함. */
+.btn-outline.btn-sm{font-size:1.2rem;font-weight:700;box-shadow:none;}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary);}
 .btn-outline:active{background:rgba(79,110,247,.14);border-color:var(--primary);color:var(--primary);}
-.btn-green{background:linear-gradient(135deg,#10B981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.3);}
+.btn-green{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.3);}
 .btn-green:hover{transform:translateY(-1px);}
 .btn-green:active{transform:translateY(0) scale(.95);}
-.btn-sm{padding:9px 18px;font-size:1.02rem;border-radius:var(--radius-pill);}
+.btn-sm{padding:11px 14px;font-size:1.5rem;border-radius:var(--radius-pill);min-height:44px;}
 .btn-full{width:100%;}
 .lbl{font-size:.88rem;font-weight:700;color:var(--tl);margin-bottom:5px;}
 
@@ -145,10 +154,10 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 .post-card{background:rgba(255,255,255,.85);border:1.5px solid var(--glass-border);border-radius:20px;padding:16px;margin-bottom:10px;transition:box-shadow .15s;}
 .post-card:hover{box-shadow:var(--shadow);}
 .post-meta{font-size:.82rem;color:var(--tl);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
-.like-btn{background:#FFF1F4;color:#F43F5E;border:1.5px solid #FECDD3;border-radius:var(--radius-pill);padding:7px 16px;font-size:.98rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.like-btn{background:#FFF1F4;color:var(--red);border:1.5px solid #FECDD3;border-radius:var(--radius-pill);padding:7px 16px;font-size:.98rem;font-weight:700;cursor:pointer;transition:all .15s;}
 .like-btn:hover{background:#FFE4E8;}
 .like-btn:active{background:#FFD6DC;transform:scale(.95);transition:all .05s;}
-.like-btn.liked{background:linear-gradient(135deg,#F43F5E,#E11D48);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(244,63,94,.3);}
+.like-btn.liked{background:linear-gradient(135deg,var(--red),#E11D48);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(244,63,94,.3);}
 .filter-btn{padding:7px 16px;border-radius:var(--radius-pill);font-size:.95rem;font-weight:700;background:#F4F6FF;color:var(--tl);border:1.5px solid transparent;cursor:pointer;transition:all .15s;}
 .filter-btn:hover{border-color:var(--primary);color:var(--primary);}
 .filter-btn.active{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(79,110,247,.3);}

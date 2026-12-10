@@ -4276,11 +4276,11 @@ function verifyAdmin(){
     closeM('adminLoginModal');
     document.getElementById('adminPwInput').value='';
     if(err)err.style.display='none';
-    me='선생님';localStorage.setItem('currentStudent','선생님');
-    updateStudentChip();
-    const ab=document.getElementById('adminNavBtn');if(ab)ab.style.display='';
-    const mb=document.getElementById('mypageNavBtn');if(mb)mb.style.display='block';
-    const sw=document.getElementById('studentAlertWrap');if(sw)sw.style.display='none';
+    me='선생님';
+    // 2026-12-10: 기존 코드는 welcomeScreen(z-index:1000 전체 화면 오버레이)을 가리는 처리가
+    // 빠져 있어서, 비밀번호가 맞아도 화면이 그대로 남아있어 "입장이 안 되는 것처럼" 보이던 버그를
+    // 수정. 학생 입장 때 쓰는 검증된 enterApp()을 그대로 재사용해 welcomeScreen을 확실히 숨김.
+    enterApp();
     go('flow');
     showToast('👑 선생님으로 입장했어요!','t-success');
   } else {

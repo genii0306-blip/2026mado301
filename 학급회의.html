@@ -1300,6 +1300,7 @@ main{padding:16px;max-width:680px;margin:0 auto;padding-bottom:48px;}
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script>
 // ══ Firebase ══
 const firebaseConfig={
@@ -1786,6 +1787,9 @@ function xpInRange(name,start,end){
 function xpInMonth(name,ym){return xpInRange(name,ym+'-01',ym+'-31');}
 function calcHwXP(name){return Object.values(homeworkData).reduce((s,hw)=>{const sc=(hw.scores||{})[name];return s+(sc!==undefined?sc:0);},0);}
 
+// 화면에 글자를 넣을 때 HTML로 해석되지 않도록 바꿔 주는 함수 (XSS 방지)
+function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+
 // ══ Firebase listeners ══
 // 여러 명이 동시에 접속해서 짧은 시간에 데이터를 계속 바꾸면(예: XP 여러 건 연속 부여),
 // 'value' 이벤트가 연달아 와서 화면이 반복적으로 다시 그려져 깜빡이는 현상이 생길 수 있음.
@@ -1803,6 +1807,8 @@ function scheduleMyPageRender(){
     if(activeTab==='mypage'){renderMyPage();renderClassmateMiniGrid();}
   },200);
 }
+// 익명 로그인이 끝난 뒤 데이터 연결 (보안 규칙 auth != null 대응)
+function attachFirebaseListeners(){
 adminRef.on('value',snap=>{const d=snap.val();if(d)adminConfig=d;});
 studentPinsRef.on('value',snap=>{
   studentPins=snap.val()||{};
@@ -1951,20 +1957,43 @@ timerRef.on('value',snap=>{
   timerDur=d.dur||120;
   if(d.running){
     const elapsed=Math.floor((Date.now()-d.startedAt)/1000);
-    timerSec=Math.max(0,d.remaining-elapsed);
+    timerSec=Math.max(0,(Number(d.remaining)||timerDur)-elapsed);
     timerRun=true;
-    document.getElementById('timerLbl').textContent=(d.speaker||'발표자')+' 발표 중';
+    const lblEl=document.getElementById('timerLbl');if(lblEl)lblEl.textContent=(d.speaker||'발표자')+' 발표 중';
+    // 종료 시각 기준으로 남은 시간 계산 → 화면이 꺼지거나 다른 탭에 있어도 시간이 밀리지 않음
+    const endAt=Date.now()+timerSec*1000;
     timerIv=setInterval(()=>{
-      if(timerSec<=0){clearInterval(timerIv);timerRun=false;document.getElementById('timerDisplay').style.color='var(--red)';return;}
-      timerSec--;updateTimerDisplay();
+      timerSec=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+      updateTimerDisplay();
+      if(timerSec<=0){clearInterval(timerIv);timerRun=false;const td=document.getElementById('timerDisplay');if(td)td.style.color='var(--red)';}
     },1000);
   }else{
-    timerSec=d.remaining!==undefined?d.remaining:d.dur||120;
-    if(d.remaining===d.dur||d.remaining===undefined)document.getElementById('timerDisplay').style.color='var(--primary)';
+    timerSec=d.remaining!==undefined?Number(d.remaining)||0:timerDur;
+    const td=document.getElementById('timerDisplay');
+    if(td&&(timerSec===timerDur||d.remaining===undefined))td.style.color='var(--primary)';
   }
+  // 발표 시간 선택칸을 실제 설정값과 맞춤
+  const durSel=document.getElementById('timerDurSel');if(durSel&&durSel.querySelector('option[value="'+timerDur+'"]'))durSel.value=String(timerDur);
   updateTimerDisplay();
   renderRaiseHandGrid();
 });
+} // attachFirebaseListeners 끝
+
+// ══ 익명 로그인 → 성공하면 데이터 연결 ══
+// 학생은 따로 가입하지 않아도 앱을 열면 자동으로 '방문증'(익명 로그인)을 받습니다.
+(function startFirebase(){
+  let attached=false;
+  function attachOnce(){if(attached)return;attached=true;attachFirebaseListeners();}
+  if(!firebase.auth){attachOnce();return;} // 로그인 기능을 못 불러온 경우: 기존 방식으로 연결
+  firebase.auth().onAuthStateChanged(u=>{
+    if(u){attachOnce();return;}
+    firebase.auth().signInAnonymously().catch(err=>{
+      console.error('익명 로그인 실패',err);
+      attachOnce(); // 익명 로그인이 꺼져 있어도 일단 연결 시도
+      setTimeout(()=>{try{showToast('⚠️ 서버 연결에 문제가 있어요. 새로고침해 주세요.','t-error',5000);}catch(e){}},1500);
+    });
+  });
+})();
 
 // ══ 총점 계산 ══
 function calcTotalScore(){
@@ -3339,7 +3368,7 @@ function renderScoreLog(){
   if(!logs.length){el.innerHTML='<div class="empty-state"><div class="ei">🏆</div><div>기록이 없어요</div></div>';return;}
   el.innerHTML=logs.map(l=>`<div class="score-log-row">
     <span style="font-size:1.2rem;font-weight:800;color:${l.delta>0?'#059669':'#EF4444'};">${l.delta>0?'+':''}${l.delta}</span>
-    <span>${l.reason}</span>
+    <span>${escapeHtml(l.reason)}</span>
     <span style="margin-left:auto;font-size:.78rem;color:var(--tl);">${l.date||''}</span>
   </div>`).join('');
 }
@@ -3478,7 +3507,7 @@ function renderPsDetail(name){
   if(!logs.length){logEl.innerHTML='<div class="empty-state"><div class="ei">⭐</div><div>기록 없음</div></div>';return;}
   logEl.innerHTML=logs.map(l=>`<div class="ps-log-row">
     <span style="font-weight:800;color:${l.delta>0?'#059669':'#EF4444'};min-width:48px;">${l.delta>0?'+':''}${l.delta}</span>
-    <span style="flex:1;">${l.reason}</span>
+    <span style="flex:1;">${escapeHtml(l.reason)}</span>
     <span style="font-size:.78rem;color:var(--tl);">${l.date||''}</span>
   </div>`).join('');
 }
@@ -3533,7 +3562,7 @@ function renderPsMyView(){
   if(!logs.length){logEl.innerHTML='<div class="empty-state"><div class="ei">⭐</div><div>기록 없음</div></div>';return;}
   logEl.innerHTML=logs.map(l=>`<div class="ps-log-row">
     <span style="font-weight:800;color:${l.delta>0?'#059669':'#EF4444'};min-width:48px;">${l.delta>0?'+':''}${l.delta}</span>
-    <span style="flex:1;">${l.reason}</span>
+    <span style="flex:1;">${escapeHtml(l.reason)}</span>
     <span style="font-size:.78rem;color:var(--tl);">${l.date||''}</span>
   </div>`).join('');
 }
@@ -3543,7 +3572,7 @@ function renderXpLogRows(log){
   if(!logs.length)return '<div class="empty-state"><div class="ei">⭐</div><div>기록 없음</div></div>';
   return logs.map(l=>`<div class="ps-log-row">
     <span style="font-weight:800;color:${l.delta>0?'#059669':'#EF4444'};min-width:48px;">${l.delta>0?'+':''}${l.delta}</span>
-    <span style="flex:1;">${l.reason}</span>
+    <span style="flex:1;">${escapeHtml(l.reason)}</span>
     <span style="font-size:.78rem;color:var(--tl);">${l.date||''}</span>
   </div>`).join('');
 }
@@ -4345,7 +4374,7 @@ function updateTimerControlVisibility(){
     jb.style.display=(me&&me!=='선생님'&&lv>=20&&!hasJob)?'block':'none';
   }
 }
-function setTimerDur(dur){timerRef.update({duration:dur,remaining:dur,running:false});}
+function setTimerDur(dur){dur=parseInt(dur,10)||60;timerRef.update({dur:dur,duration:dur,remaining:dur,running:false});}
 function checkJobUnlock(){
   if(!me||me==='선생님')return;
   const lv=getLevel((xpData[me]||{}).total||0).lv;
